@@ -1073,6 +1073,8 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
         E[BOOT_CACHE.lstrip("/")] = Entry("file", 0o644, data=src.read(), origin="overlay")
     with open(LOCAL_WEB_SRC, "rb") as src:
         E[LOCAL_WEB.lstrip("/")] = Entry("file", 0o644, data=src.read(), origin="overlay")
+    with open(os.path.join(os.path.dirname(LOCAL_WEB_SRC), "relay-trust.mjs"), "rb") as src:
+        E["opt/dsh-go/relay-trust.mjs"] = Entry("file", 0o644, data=src.read(), origin="overlay")
     # Immutable direct-engine input; Android's per-install path config and
     # wrappers live separately under opt/dsh-app/direct.
     for name in sorted(os.listdir(DIRECT_SRC)):

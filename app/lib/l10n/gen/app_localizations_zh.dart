@@ -24491,6 +24491,56 @@ class L10nZh extends L10n {
   String get readListFailed => '未更新 · 上次结果';
 
   @override
+  String get relayCertificates => '中转 HTTPS 证书';
+
+  @override
+  String get relayScope => '仅限本机引擎、Agent 本地网关和酒馆。远程主机和直连的外部 Agent 需单独配置。';
+
+  @override
+  String get relayTrustHint => '填入中转的 Base URL，仅信任对应主机和端口。推荐导入自签根 CA，同一 CA 续签服务端证书后无需重新导入。';
+
+  @override
+  String get relayImport => '选择证书文件';
+
+  @override
+  String get relayFileHint => '单张 PEM 或 DER 自签证书，最多 64 KiB。切勿选择私钥。';
+
+  @override
+  String get relayAddressError => '请输入完整的 HTTPS 地址，不含用户名或密码。';
+
+  @override
+  String get relayCertificateError => '无法验证该自签证书。请检查文件格式和签名。';
+
+  @override
+  String get relayTimeError => '证书尚未生效或已过期，请检查有效期和设备时间。';
+
+  @override
+  String get relayStorageError => '无法读取或保存证书，请重试。';
+
+  @override
+  String get relayTrust => '信任证书';
+
+  @override
+  String get relayReplace => '替换证书';
+
+  @override
+  String get relayVerifyHint => '请通过可信渠道核对指纹。此地址的新请求将只信任下方证书或它签发的有效证书。';
+
+  @override
+  String get relayRemoveHint => '删除后，此地址的新请求将恢复默认证书验证。正在传输的请求不会中断。';
+
+  @override
+  String get relayServerCert => '服务端证书';
+
+  @override
+  String relayExpiry(String date) {
+    return '有效期至 $date';
+  }
+
+  @override
+  String get relayTrustedHosts => '已信任的中转';
+
+  @override
   String get remoteDshMode => '实例管理';
 
   @override

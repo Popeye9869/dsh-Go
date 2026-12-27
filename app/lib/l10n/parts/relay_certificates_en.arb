@@ -1,0 +1,18 @@
+{
+  "relayCertificates": "Relay HTTPS certificates",
+  "relayScope": "Applies to the on-device engine, local agent gateway and Tavern. Configure remote hosts and direct agents separately.",
+  "relayTrustHint": "Enter the relay Base URL. Trust is limited to this host and port. Import a private root CA to renew server certificates without importing again.",
+  "relayImport": "Choose certificate file",
+  "relayFileHint": "One self-signed PEM or DER certificate, up to 64 KiB. Never select a private key.",
+  "relayAddressError": "Enter a full HTTPS address without a username or password.",
+  "relayCertificateError": "Cannot verify this self-signed certificate. Check the format and signature.",
+  "relayTimeError": "The certificate is not yet valid or has expired. Check its dates and the device clock.",
+  "relayStorageError": "Could not read or save the certificate. Try again.",
+  "relayTrust": "Trust certificate",
+  "relayReplace": "Replace certificate",
+  "relayVerifyHint": "Verify the fingerprint through a trusted source. New requests to this address will trust only this certificate or valid certificates it issues.",
+  "relayRemoveHint": "Deleting restores default TLS verification for new requests. Active streams will continue.",
+  "relayServerCert": "Server certificate",
+  "relayExpiry": "Expires {date}",
+  "relayTrustedHosts": "Trusted relays"
+}

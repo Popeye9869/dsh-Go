@@ -25919,6 +25919,61 @@ class L10nEs extends L10n {
   String get readListFailed => 'Sin actualizar · resultados anteriores';
 
   @override
+  String get relayCertificates => 'Certificados HTTPS del relé';
+
+  @override
+  String get relayScope =>
+      'Para el motor local, la puerta de enlace local de agentes y la Taberna. Configura por separado los equipos remotos y agentes directos.';
+
+  @override
+  String get relayTrustHint =>
+      'Escribe la URL base. La confianza solo cubre ese host y puerto. Importa tu CA raíz para renovar el certificado del servidor sin repetir la importación.';
+
+  @override
+  String get relayImport => 'Elegir certificado';
+
+  @override
+  String get relayFileHint => 'Un certificado autofirmado PEM o DER de hasta 64 KiB. Nunca elijas una clave privada.';
+
+  @override
+  String get relayAddressError => 'Escribe una dirección HTTPS completa sin usuario ni contraseña.';
+
+  @override
+  String get relayCertificateError => 'No se puede verificar el certificado. Comprueba el formato y la firma.';
+
+  @override
+  String get relayTimeError =>
+      'Certificado fuera de su periodo de validez. Comprueba las fechas y la hora del dispositivo.';
+
+  @override
+  String get relayStorageError => 'No se pudo leer o guardar el certificado. Inténtalo de nuevo.';
+
+  @override
+  String get relayTrust => 'Confiar en el certificado';
+
+  @override
+  String get relayReplace => 'Reemplazar certificado';
+
+  @override
+  String get relayVerifyHint =>
+      'Verifica la huella con una fuente de confianza. Las nuevas solicitudes solo confiarán en este certificado o los certificados válidos que emita.';
+
+  @override
+  String get relayRemoveHint =>
+      'Al eliminarlo se restablece la verificación TLS predeterminada para nuevas solicitudes. Las transmisiones activas continuarán.';
+
+  @override
+  String get relayServerCert => 'Certificado del servidor';
+
+  @override
+  String relayExpiry(String date) {
+    return 'Vence el $date';
+  }
+
+  @override
+  String get relayTrustedHosts => 'Relés de confianza';
+
+  @override
   String get remoteDshMode => 'Gestión de instancia';
 
   @override

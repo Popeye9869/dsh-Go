@@ -22,6 +22,7 @@ import '../../state/agent_backend_state.dart' show agentBackendsConnectionProvid
 import '../../state/model_channels_state.dart';
 import '../common/capsule_chip.dart';
 import '../features/feature_widgets.dart';
+import '../providers/relay_certificates_page.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import 'channels/channel_agent_view.dart';
@@ -47,7 +48,7 @@ class _ModelChannelsPageState extends ConsumerState<ModelChannelsPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final async = ref.watch(modelChannelsProvider);
-    final connected = ref.watch(agentBackendsConnectionProvider.select((c) => c != null));
+    final connection = ref.watch(agentBackendsConnectionProvider);
     final target = async.value?.targets.where((t) => t.backend == _backend).firstOrNull;
     return AppPage.list(
       title: target == null ? l10n.modelChannelsTitle : l10n.modelChannelsOf(target.label),
@@ -78,10 +79,11 @@ class _ModelChannelsPageState extends ConsumerState<ModelChannelsPage> {
             error: error,
             onRetry: () => ref.invalidate(modelChannelsProvider),
           ),
-          AsyncData() when !connected => const FeatureOffline(),
+          AsyncData() when connection == null => const FeatureOffline(),
           AsyncData() => FeatureMessage(icon: AppIcons.unsupported, title: l10n.modelChannelsUnsupported),
           _ => const FeatureLoading(),
         },
+        if (connection?.isThisDevice == true) const RelayCertificatesTile(),
       ],
     );
   }

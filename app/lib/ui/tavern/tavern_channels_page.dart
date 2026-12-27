@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
+import '../../state/android_features.dart';
 import '../../state/provider_keys.dart';
 import '../../state/providers_state.dart';
 import '../../tavern/tavern_channels.dart';
@@ -19,6 +20,7 @@ import '../common/app_sheet.dart';
 import '../common/discard_guard.dart';
 import '../common/sheet_title_bar.dart';
 import '../providers/provider_widgets.dart';
+import '../providers/relay_certificates_page.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -98,6 +100,7 @@ class TavernChannelsPage extends ConsumerWidget {
             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
           ),
         ),
+        const RelayCertificatesTile(),
       ],
     );
   }
@@ -323,6 +326,12 @@ class _TavernChannelEditPageState extends ConsumerState<TavernChannelEditPage> {
                 ),
                 FormFieldBlock(
                   label: 'Base URL',
+                  trailing: ref.watch(operatingSystemProvider) == 'android'
+                      ? FormSmallButton(
+                          label: l10n.relayCertificates,
+                          onPressed: () => Navigator.of(context).push(RelayCertificatesPage.route(_baseUrl.text)),
+                        )
+                      : null,
                   error: _baseUrlError,
                   child: TextField(
                     key: const ValueKey('tavern-channel-base-url'),

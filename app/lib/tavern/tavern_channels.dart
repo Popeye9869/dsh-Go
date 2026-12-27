@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../runtime/relay_certificates.dart';
 import '../secrets/secure_storage.dart';
 
 /// DeepSeek's own API, the built-in channel.
@@ -229,7 +230,7 @@ Future<List<String>> fetchTavernModels(
 }) async {
   final own = client == null;
   final hasKey = key != null && key.isNotEmpty;
-  final http.Client c = client ?? http.Client();
+  final http.Client c = client ?? modelHttpClient();
   try {
     final response = await c
         .get(

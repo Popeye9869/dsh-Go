@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/android_features.dart';
 import '../../state/providers_state.dart';
 import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
@@ -25,6 +26,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'provider_model_page.dart';
 import 'provider_widgets.dart';
+import 'relay_certificates_page.dart';
 
 /// What a model added here starts as: most current models take images and
 /// think. 模型设置 keeps both editable per model.
@@ -421,6 +423,12 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                       key: _fieldKeys[_F.baseUrl],
                       error: _errors[_F.baseUrl],
                       label: 'Base URL',
+                      trailing: ref.watch(operatingSystemProvider) == 'android' && backend?.isLocal == true
+                          ? FormSmallButton(
+                              label: l10n.relayCertificates,
+                              onPressed: () => Navigator.of(context).push(RelayCertificatesPage.route(_baseUrl.text)),
+                            )
+                          : null,
                       helper: _errors[_F.baseUrl] == null ? _baseUrlNote : null,
                       child: TextField(
                         controller: _baseUrl,

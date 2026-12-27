@@ -1,0 +1,18 @@
+{
+  "relayCertificates": "Certificados HTTPS del relé",
+  "relayScope": "Para el motor local, la puerta de enlace local de agentes y la Taberna. Configura por separado los equipos remotos y agentes directos.",
+  "relayTrustHint": "Escribe la URL base. La confianza solo cubre ese host y puerto. Importa tu CA raíz para renovar el certificado del servidor sin repetir la importación.",
+  "relayImport": "Elegir certificado",
+  "relayFileHint": "Un certificado autofirmado PEM o DER de hasta 64 KiB. Nunca elijas una clave privada.",
+  "relayAddressError": "Escribe una dirección HTTPS completa sin usuario ni contraseña.",
+  "relayCertificateError": "No se puede verificar el certificado. Comprueba el formato y la firma.",
+  "relayTimeError": "Certificado fuera de su periodo de validez. Comprueba las fechas y la hora del dispositivo.",
+  "relayStorageError": "No se pudo leer o guardar el certificado. Inténtalo de nuevo.",
+  "relayTrust": "Confiar en el certificado",
+  "relayReplace": "Reemplazar certificado",
+  "relayVerifyHint": "Verifica la huella con una fuente de confianza. Las nuevas solicitudes solo confiarán en este certificado o los certificados válidos que emita.",
+  "relayRemoveHint": "Al eliminarlo se restablece la verificación TLS predeterminada para nuevas solicitudes. Las transmisiones activas continuarán.",
+  "relayServerCert": "Certificado del servidor",
+  "relayExpiry": "Vence el {date}",
+  "relayTrustedHosts": "Relés de confianza"
+}

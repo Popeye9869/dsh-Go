@@ -24561,6 +24561,56 @@ class L10nJa extends L10n {
   String get readListFailed => '未更新 · 前回の結果';
 
   @override
+  String get relayCertificates => '中継先の HTTPS 証明書';
+
+  @override
+  String get relayScope => 'この端末のエンジン、ローカルゲートウェイ、酒場に適用します。リモートホストや直接接続のエージェントは個別に設定してください。';
+
+  @override
+  String get relayTrustHint => '中継先の Base URL を入力します。信頼はこのホストとポートに限られます。独自のルート CA を登録するとサーバー証明書の更新時に再登録が不要です。';
+
+  @override
+  String get relayImport => '証明書ファイルを選択';
+
+  @override
+  String get relayFileHint => '自己署名の PEM または DER 証明書 1 枚（64 KiB まで）。秘密鍵は選ばないでください。';
+
+  @override
+  String get relayAddressError => 'ユーザー名やパスワードを含まない完全な HTTPS アドレスを入力してください。';
+
+  @override
+  String get relayCertificateError => '自己署名証明書を検証できません。形式と署名を確認してください。';
+
+  @override
+  String get relayTimeError => '有効期間外です。証明書の期限と端末の時刻を確認してください。';
+
+  @override
+  String get relayStorageError => '証明書の読み込みまたは保存に失敗しました。再試行してください。';
+
+  @override
+  String get relayTrust => '証明書を信頼';
+
+  @override
+  String get relayReplace => '証明書を置換';
+
+  @override
+  String get relayVerifyHint => '信頼できる情報源で指紋を確認してください。新しい接続ではこの証明書またはこれが発行した有効な証明書のみを信頼します。';
+
+  @override
+  String get relayRemoveHint => '削除後、新しい接続は標準の TLS 検証に戻ります。送受信中の通信は続きます。';
+
+  @override
+  String get relayServerCert => 'サーバー証明書';
+
+  @override
+  String relayExpiry(String date) {
+    return '有効期限 $date';
+  }
+
+  @override
+  String get relayTrustedHosts => '信頼済みの中継先';
+
+  @override
   String get remoteDshMode => 'インスタンス管理';
 
   @override

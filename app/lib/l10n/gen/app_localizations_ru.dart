@@ -26659,6 +26659,60 @@ class L10nRu extends L10n {
   String get readListFailed => 'Не обновлено · прошлые данные';
 
   @override
+  String get relayCertificates => 'HTTPS-сертификаты ретрансляторов';
+
+  @override
+  String get relayScope =>
+      'Для локального движка, шлюза агентов и Таверны. Удалённые хосты и агенты с прямым подключением настраиваются отдельно.';
+
+  @override
+  String get relayTrustHint =>
+      'Укажите Base URL. Доверие действует только для этого узла и порта. Импортируйте корневой сертификат своего УЦ, чтобы не повторять импорт при продлении серверного сертификата.';
+
+  @override
+  String get relayImport => 'Выбрать сертификат';
+
+  @override
+  String get relayFileHint => 'Один самоподписанный сертификат PEM или DER до 64 КиБ. Не выбирайте закрытый ключ.';
+
+  @override
+  String get relayAddressError => 'Введите полный HTTPS-адрес без логина и пароля.';
+
+  @override
+  String get relayCertificateError => 'Не удалось проверить сертификат. Проверьте формат и подпись.';
+
+  @override
+  String get relayTimeError => 'Сертификат ещё не действует или истёк. Проверьте срок и часы устройства.';
+
+  @override
+  String get relayStorageError => 'Не удалось прочитать или сохранить сертификат. Повторите попытку.';
+
+  @override
+  String get relayTrust => 'Доверять сертификату';
+
+  @override
+  String get relayReplace => 'Заменить сертификат';
+
+  @override
+  String get relayVerifyHint =>
+      'Сверьте отпечаток с доверенным источником. Новые запросы будут доверять только этому сертификату и действительным сертификатам, выданным им.';
+
+  @override
+  String get relayRemoveHint =>
+      'После удаления для новых запросов вернётся стандартная проверка TLS. Активные потоки продолжатся.';
+
+  @override
+  String get relayServerCert => 'Сертификат сервера';
+
+  @override
+  String relayExpiry(String date) {
+    return 'Действует до $date';
+  }
+
+  @override
+  String get relayTrustedHosts => 'Доверенные узлы';
+
+  @override
   String get remoteDshMode => 'Управление экземпляром';
 
   @override

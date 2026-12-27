@@ -13,6 +13,9 @@ import android.os.PowerManager
 import android.os.Handler
 import android.os.Looper
 import io.github.ccch1mneyyy.dsh_app.phone.DiagnosticsTool
+import java.io.File
+import java.security.cert.CertificateExpiredException
+import java.security.cert.CertificateNotYetValidException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
@@ -135,6 +138,23 @@ class RuntimePlugin :
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
+            "relayCertificate" -> {
+                val store = File(appContext.noBackupFilesDir, "relay-certificates.json")
+                val rootfs = io.github.ccch1mneyyy.dsh_app.files.GuestFiles.rootfs(appContext)
+                Thread({
+                    try {
+                        result.success(RelayCertificates.handle(store, rootfs, call.arguments as Map<*, *>))
+                    } catch (_: CertificateExpiredException) {
+                        result.error("relay_certificate_time", null, null)
+                    } catch (_: CertificateNotYetValidException) {
+                        result.error("relay_certificate_time", null, null)
+                    } catch (_: java.io.IOException) {
+                        result.error("relay_certificate_io", null, null)
+                    } catch (_: Exception) {
+                        result.error("relay_certificate_invalid", null, null)
+                    }
+                }, "relay-certificate").start()
+            }
             "getStatus" -> {
                 val ready = boundController?.takeIf { it.isInitialProbeReady }
                 if (ready != null) {

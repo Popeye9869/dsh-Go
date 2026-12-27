@@ -50,6 +50,21 @@ Providers come in three groups:
 
 Your new models now appear in **Choose model**.
 
+## Self-hosted HTTPS relays on Android
+
+<!-- nav: commonSettings,hubSettingsProviders,relayCertificates -->
+`Settings › Models › Relay HTTPS certificates`
+
+To avoid importing a certificate on every renewal, use a dedicated private root CA and automate renewal on the server. With Caddy's `tls internal`, for instance, import its `root.crt` once and keep its CA data directory persistent. Protect the CA private key. You can also trust a self-signed server certificate directly and replace it on the phone when it changes.
+
+1. Securely copy one self-signed public certificate from your server (PEM or DER, up to 64 KiB). Keep private keys, PFX files and chains off the phone. Check the fingerprint on the server with `openssl x509 -in root.crt -noout -fingerprint -sha256`. Add `-inform DER` for DER files.
+2. Enter the relay Base URL, for example `https://relay.example.com:8443/v1`. Tap **Choose certificate file**, verify the host, port, dates and fingerprint, then tap **Trust certificate**. This applies to every path on that host and port. Other domains, subdomains and ports are independent.
+3. Use the same HTTPS address and API key in the provider form. Tap **Fetch models** or send a message to a known model. For external agents use the local gateway. Local Tavern channels also use this setting. Direct agents and remote hosts verify certificates themselves, so configure trust where the request originates.
+
+Trust stays in this app on this device. System trust and other apps are unchanged. A configured origin accepts only the imported certificate or valid certificates it issues. Serve all intermediate certificates, include the actual DNS name or IP in the server certificate SAN, check the device clock and use the final URL to avoid redirects. Expired certificates still fail, so renew on the server before expiry.
+
+Tap a trusted address to inspect the fingerprint and fill in the address. Choose another file and confirm **Replace certificate**, or use the trash icon and confirm **Delete** to restore default verification. Changes apply to new requests. Active streams continue. If the CA key is compromised, remove trust immediately and rotate the CA.
+
 ## Model settings
 
 On a custom provider's page, tap a model to adjust:

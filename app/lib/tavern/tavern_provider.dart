@@ -9,6 +9,7 @@ import 'package:dsh_tavern/dsh_tavern.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../runtime/relay_certificates.dart';
 import '../state/settings_state.dart';
 import '../usage/usage_stats.dart';
 import 'deferred_tavern.dart';
@@ -26,6 +27,7 @@ final tavernProvider = Provider<Tavern>((ref) {
     return TavernEngine.open(
       support,
       modelClient: TavernModelClient(
+        clientFactory: modelHttpClient,
         onUsageSettled: (report, {required partial}) {
           if (!ref.mounted) return;
           final fields = report?.fields;

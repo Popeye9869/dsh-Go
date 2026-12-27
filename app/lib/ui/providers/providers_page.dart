@@ -30,6 +30,7 @@ import 'new_chat_defaults_card.dart';
 import 'provider_detail_page.dart';
 import 'provider_form_page.dart';
 import 'provider_widgets.dart';
+import 'relay_certificates_page.dart';
 import 'subscription_page.dart';
 import 'subscription_sheet.dart';
 
@@ -117,6 +118,7 @@ class ProvidersPage extends ConsumerWidget {
               }
             },
           ),
+        if (conn == null || conn.isThisDevice) const RelayCertificatesTile(),
       ],
     );
   }

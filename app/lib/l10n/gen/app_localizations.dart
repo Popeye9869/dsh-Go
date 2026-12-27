@@ -44801,6 +44801,102 @@ abstract class L10n {
   /// **'未更新 · 上次结果'**
   String get readListFailed;
 
+  /// No description provided for @relayCertificates.
+  ///
+  /// In zh, this message translates to:
+  /// **'中转 HTTPS 证书'**
+  String get relayCertificates;
+
+  /// No description provided for @relayScope.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅限本机引擎、Agent 本地网关和酒馆。远程主机和直连的外部 Agent 需单独配置。'**
+  String get relayScope;
+
+  /// No description provided for @relayTrustHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'填入中转的 Base URL，仅信任对应主机和端口。推荐导入自签根 CA，同一 CA 续签服务端证书后无需重新导入。'**
+  String get relayTrustHint;
+
+  /// No description provided for @relayImport.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择证书文件'**
+  String get relayImport;
+
+  /// No description provided for @relayFileHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'单张 PEM 或 DER 自签证书，最多 64 KiB。切勿选择私钥。'**
+  String get relayFileHint;
+
+  /// No description provided for @relayAddressError.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入完整的 HTTPS 地址，不含用户名或密码。'**
+  String get relayAddressError;
+
+  /// No description provided for @relayCertificateError.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法验证该自签证书。请检查文件格式和签名。'**
+  String get relayCertificateError;
+
+  /// No description provided for @relayTimeError.
+  ///
+  /// In zh, this message translates to:
+  /// **'证书尚未生效或已过期，请检查有效期和设备时间。'**
+  String get relayTimeError;
+
+  /// No description provided for @relayStorageError.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取或保存证书，请重试。'**
+  String get relayStorageError;
+
+  /// No description provided for @relayTrust.
+  ///
+  /// In zh, this message translates to:
+  /// **'信任证书'**
+  String get relayTrust;
+
+  /// No description provided for @relayReplace.
+  ///
+  /// In zh, this message translates to:
+  /// **'替换证书'**
+  String get relayReplace;
+
+  /// No description provided for @relayVerifyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请通过可信渠道核对指纹。此地址的新请求将只信任下方证书或它签发的有效证书。'**
+  String get relayVerifyHint;
+
+  /// No description provided for @relayRemoveHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后，此地址的新请求将恢复默认证书验证。正在传输的请求不会中断。'**
+  String get relayRemoveHint;
+
+  /// No description provided for @relayServerCert.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务端证书'**
+  String get relayServerCert;
+
+  /// No description provided for @relayExpiry.
+  ///
+  /// In zh, this message translates to:
+  /// **'有效期至 {date}'**
+  String relayExpiry(String date);
+
+  /// No description provided for @relayTrustedHosts.
+  ///
+  /// In zh, this message translates to:
+  /// **'已信任的中转'**
+  String get relayTrustedHosts;
+
   /// No description provided for @remoteDshMode.
   ///
   /// In zh, this message translates to:

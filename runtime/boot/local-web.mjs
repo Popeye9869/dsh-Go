@@ -5,6 +5,14 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
+// Only the Android app publishes this snapshot. Direct sees host paths,
+// PRoot and tawcroot see the guest root. Rescue mode uses stock TLS.
+if (process.env.DSH_GO_RUNTIME_ROOT && process.argv[2] === 'web') {
+  const { withRelayTrust } = await import('./relay-trust.mjs');
+  const file = join(process.env.DSH_GO_DIRECT_ROOTFS || '/', '.dsh-go-relay-trust.json');
+  globalThis.fetch = withRelayTrust(globalThis.fetch, file);
+}
+
 const [{ initProfile, readProfileManifest, resolveProfileDir }, { PROFILE_TEMPLATES }, { withFileLock, writeFileAtomic }, { isMap, isSeq, parseDocument }] =
   await Promise.all([
     import('../dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js'),

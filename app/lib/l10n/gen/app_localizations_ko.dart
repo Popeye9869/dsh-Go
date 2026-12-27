@@ -24602,6 +24602,56 @@ class L10nKo extends L10n {
   String get readListFailed => '업데이트되지 않음 · 이전 결과';
 
   @override
+  String get relayCertificates => '중계 서버 HTTPS 인증서';
+
+  @override
+  String get relayScope => '기기 내 엔진, 로컬 에이전트 게이트웨이, 선술집에 적용됩니다. 원격 호스트와 직접 연결하는 에이전트는 따로 설정하세요.';
+
+  @override
+  String get relayTrustHint => '중계 서버의 Base URL을 입력하세요. 해당 호스트와 포트만 신뢰합니다. 자체 루트 CA를 가져오면 서버 인증서 갱신 시 다시 가져올 필요가 없습니다.';
+
+  @override
+  String get relayImport => '인증서 파일 선택';
+
+  @override
+  String get relayFileHint => '자체 서명 PEM 또는 DER 인증서 하나만 선택하세요(최대 64 KiB). 개인 키는 선택하지 마세요.';
+
+  @override
+  String get relayAddressError => '사용자 이름과 비밀번호를 제외한 전체 HTTPS 주소를 입력하세요.';
+
+  @override
+  String get relayCertificateError => '자체 서명 인증서를 확인할 수 없습니다. 형식과 서명을 확인하세요.';
+
+  @override
+  String get relayTimeError => '아직 유효하지 않거나 만료된 인증서입니다. 유효 기간과 기기 시간을 확인하세요.';
+
+  @override
+  String get relayStorageError => '인증서를 읽거나 저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get relayTrust => '인증서 신뢰';
+
+  @override
+  String get relayReplace => '인증서 교체';
+
+  @override
+  String get relayVerifyHint => '신뢰할 수 있는 출처에서 지문을 확인하세요. 새 요청은 이 인증서 또는 이 인증서가 발급한 유효한 인증서만 신뢰합니다.';
+
+  @override
+  String get relayRemoveHint => '삭제하면 새 요청에 기본 TLS 검증이 적용됩니다. 진행 중인 스트림은 유지됩니다.';
+
+  @override
+  String get relayServerCert => '서버 인증서';
+
+  @override
+  String relayExpiry(String date) {
+    return '만료일 $date';
+  }
+
+  @override
+  String get relayTrustedHosts => '신뢰하는 중계 서버';
+
+  @override
   String get remoteDshMode => '인스턴스 관리';
 
   @override

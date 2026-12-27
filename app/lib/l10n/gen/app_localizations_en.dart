@@ -25605,6 +25605,60 @@ class L10nEn extends L10n {
   String get readListFailed => 'Not updated · previous results';
 
   @override
+  String get relayCertificates => 'Relay HTTPS certificates';
+
+  @override
+  String get relayScope =>
+      'Applies to the on-device engine, local agent gateway and Tavern. Configure remote hosts and direct agents separately.';
+
+  @override
+  String get relayTrustHint =>
+      'Enter the relay Base URL. Trust is limited to this host and port. Import a private root CA to renew server certificates without importing again.';
+
+  @override
+  String get relayImport => 'Choose certificate file';
+
+  @override
+  String get relayFileHint => 'One self-signed PEM or DER certificate, up to 64 KiB. Never select a private key.';
+
+  @override
+  String get relayAddressError => 'Enter a full HTTPS address without a username or password.';
+
+  @override
+  String get relayCertificateError => 'Cannot verify this self-signed certificate. Check the format and signature.';
+
+  @override
+  String get relayTimeError => 'The certificate is not yet valid or has expired. Check its dates and the device clock.';
+
+  @override
+  String get relayStorageError => 'Could not read or save the certificate. Try again.';
+
+  @override
+  String get relayTrust => 'Trust certificate';
+
+  @override
+  String get relayReplace => 'Replace certificate';
+
+  @override
+  String get relayVerifyHint =>
+      'Verify the fingerprint through a trusted source. New requests to this address will trust only this certificate or valid certificates it issues.';
+
+  @override
+  String get relayRemoveHint =>
+      'Deleting restores default TLS verification for new requests. Active streams will continue.';
+
+  @override
+  String get relayServerCert => 'Server certificate';
+
+  @override
+  String relayExpiry(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get relayTrustedHosts => 'Trusted relays';
+
+  @override
   String get remoteDshMode => 'Instance management';
 
   @override
